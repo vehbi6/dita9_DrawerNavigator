@@ -1,61 +1,79 @@
+import "react-native-gesture-handler";
 import * as React from "react";
-import { Button, Text, View } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
-//import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-// import { createMaterialBottomTabNavigator } from "@react-navigation/material-bottom-tabs";
- import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
+import { createDrawerNavigator } from "@react-navigation/drawer";
+import { Ionicons } from "@expo/vector-icons";
 
-import HomeScreen from "./src/HomeScreen";
-import AboutScreen from "./src/AboutScreen";
-import SettingsScreen from "./src/SettingScreen";
-import Ionicons from "react-native-vector-icons/Ionicons";
+import HomeScreen from "./src/screens/HomeScreen";
+import AboutScreen from "./src/screens/AboutScreen";
+import SettingsScreen from "./src/screens/SettingScreen";
 
-//const Tab = createBottomTabNavigator();
-// const Tab = createMaterialBottomTabNavigator();
-const Tab = createMaterialTopTabNavigator();
+const Drawer = createDrawerNavigator();
 
 function App() {
   return (
     <NavigationContainer>
-      <Tab.Navigator
-         screenOptions={({ route }) => ({
-          tabBarIcon: ({ focused, color, size }) => {
-            let iconName;
-            if (route.name === "Home") {
-              iconName = "home-sharp";
-              size = focused ? 25 : 20;
-              color = focused ? "#222" : "#999";
-            } else if (route.name === "About") {
-              iconName = "person";
-              size = focused ? 25 : 20;
-              color = focused ? "#222" : "#999";
-            } else if (route.name === "Settings") {
-              iconName = "settings";
-              size = focused ? 25 : 20;
-              color = focused ? "#222" : "#999";
-            }
-            return <Ionicons name={iconName} size={size} color={color} />;
-          },
-        })}
-        tabBarOptions={{
-          activeTintColor: "#000",
-          inactiveTintColor: "#f00",
-          activeBackgroundColor: "#999",
-          inactiveBackgroundColor: "#fff",
-          showLabel: false,
-          labelStyle: { fontSize: 14 },
-          showIcon: true,
+      <Drawer.Navigator
+        initialRouteName="Home"
+        drawerPosition="left"
+        drawerType="front"
+        edgeWidth={100}
+        hideStatusBar={false}
+        overlayColor="#000000"
+        drawerStyle={{
+          backgroundColor: "#898989",
+          with: 250,
         }}
-        activeColor="#00f"
-        inactiveColor="#fff"
-        
-        barStyle={{ backgroundColor: "#ff9999" }}
+        screenOptions={{
+          headerShown: true,
+          swipeEnabled: true,
+          gestureEnabled: true,
+        }}
       >
-        <Tab.Screen name="Home" component={HomeScreen} />
-        <Tab.Screen name="About" component={AboutScreen} />
-        <Tab.Screen name="Settings" component={SettingsScreen} />
-      </Tab.Navigator>
+        <Drawer.Screen
+          name="Home"
+          component={HomeScreen}
+          options={{
+            title: "Home Screen",
+            drawerIcon: ({ focused }) => (
+              <Ionicons
+                name="home"
+                size={24}
+                color={focused ? "#0080ff" : "#999999"}
+              />
+            ),
+          }}
+        />
+        <Drawer.Screen
+          name="About"
+          component={AboutScreen}
+          options={{
+            title: "About Screen",
+            drawerIcon: ({ focused }) => (
+              <Ionicons
+                name="person"
+                size={24}
+                color={focused ? "#0080ff" : "#999999"}
+              />
+            ),
+          }}
+          initialParams={{ itemName: "Item from Drawer", itemId: 12 }}
+        />
+        <Drawer.Screen
+          name="Settings"
+          component={SettingsScreen}
+          options={{
+            title: "Settings Screen",
+            drawerIcon: ({ focused }) => (
+              <Ionicons
+                name="settings"
+                size={24}
+                color={focused ? "#0080ff" : "#999999"}
+              />
+            ),
+          }}
+        />
+      </Drawer.Navigator>
     </NavigationContainer>
   );
 }

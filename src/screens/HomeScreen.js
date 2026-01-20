@@ -1,15 +1,14 @@
 import { View, Text, StyleSheet, Pressable } from 'react-native'
 import React from 'react'
 
-function HomeScreen({navigation,}) {
+function HomeScreen({navigation}) {
     
   const onPressHandler = () => {
-    // navigation.navigate('About Screen');
     navigation.toggleDrawer();
   }
       return (
         <View style={styles.body}>
-          <Text style={styles.text}>
+          <Text>
             Home Page
           </Text>
           <Pressable
@@ -17,7 +16,7 @@ function HomeScreen({navigation,}) {
             style={({ pressed }) => ({ backgroundColor: pressed ? '#ddd' : '#0f0' })}
           >
             <Text style={styles.text}>
-              Go to About Page
+              Toggle Drawer
             </Text>
           </Pressable>
         </View>

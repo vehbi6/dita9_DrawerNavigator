@@ -1,28 +1,29 @@
 import { View, Text, StyleSheet, Pressable } from 'react-native'
 import React from 'react'
 
-function AboutScreen({navigation}) {
-    const onPressHandler = () => {
-        // navigation.navigate('Home Screen');
-        navigation.toggleDrawer();
-      }
+function SettingsScreen({navigation}) {
     
+  const onPressHandler = () => {
+    
+    navigation.toggleDrawer();
+  }
       return (
         <View style={styles.body}>
           <Text style={styles.text}>
-            About Page
+            Settings Page
           </Text>
           <Pressable
             onPress={onPressHandler}
             style={({ pressed }) => ({ backgroundColor: pressed ? '#ddd' : '#0f0' })}
           >
             <Text style={styles.text}>
-              Go Back
+              Toggle Drawer
             </Text>
           </Pressable>
         </View>
       )
 }
+
 
 const styles = StyleSheet.create({
     body: {
@@ -35,6 +36,5 @@ const styles = StyleSheet.create({
       fontWeight: 'bold',
       margin: 10,
     }
-  })
-
-  export default AboutScreen;
+  }) 
+export default SettingsScreen;
